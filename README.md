@@ -100,7 +100,8 @@ the login.
    no second login.
 3. **Windows:** enter the PIN, then sign in as `crduser` at the RDP-style
    sign-in. CRD runs in curtain mode (below), so the desktop resizes to your
-   browser window.
+   browser window. The first sign-in shows Windows' diagnostic data screen;
+   choose **Required only** and accept.
 
 Run Command also covers the odd check on a host:
 
