@@ -1,0 +1,9 @@
+.terraform
+*.tfstate
+*.tfstate.*
+*.terraform.lock.hcl
+*.terraform.*
+*.pem
+*.pub
+__pycache__/
+*.pyc
