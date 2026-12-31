@@ -142,7 +142,12 @@ register() {
     echo "In your browser, open: $HEADLESS_URL"
     echo "Sign in, click Begin > Next > Authorize, and copy the command shown"
     echo "(any OS tab) or just the code. It expires in a few minutes."
-    read -r -p "Paste for $label (Enter to skip): " line
+    # printf, not read -p: read only shows its prompt when stdin is a
+    # terminal, and the prompt should show when a code is piped in too.
+    printf "Paste for %s (Enter to skip): " "$label"
+    line=""
+    read -r line || true
+    [ -t 0 ] || echo
     if [ -z "$line" ]; then
       echo "NOTE: Skipped $label. Run ./register-crd.sh $os later."
       return 0
